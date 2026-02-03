@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Complaint Details</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(120deg,#1f1c2c,#928DAB);
+  min-height:100vh;
+  color:white;
+}
+
+/* Sidebar */
+.sidebar{
+  position:fixed;
+  top:0;
+  left:-260px;
+  width:260px;
+  height:100%;
+  background:#111;
+  padding-top:70px;
+  transition:0.4s;
+}
+.sidebar a{
+  display:block;
+  padding:16px 20px;
+  color:white;
+  text-decoration:none;
+  border-bottom:1px solid #333;
+}
+.sidebar a:hover{
+  background:#0d6efd;
+}
+
+/* Menu button */
+.menu-btn{
+  position:fixed;
+  top:20px;
+  left:20px;
+  background:#0d6efd;
+  padding:12px 16px;
+  border-radius:8px;
+  font-size:22px;
+  cursor:pointer;
+}
+
+/* Container */
+.container{
+  max-width:600px;
+  margin:100px auto;
+  padding:20px;
+}
+
+/* Card */
+.card{
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(10px);
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.4);
+}
+
+h2{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+.row{
+  margin-bottom:12px;
+}
+.label{
+  font-weight:bold;
+  color:#ffd966;
+}
+
+/* Status badge */
+.badge{
+  display:inline-block;
+  padding:6px 14px;
+  border-radius:20px;
+  font-size:14px;
+}
+.Submitted{background:#0d6efd;}
+.InReview{background:#ffc107;color:black;}
+.Assigned{background:#6c757d;}
+.Resolved{background:#198754;}
+
+.back{
+  display:block;
+  margin-top:20px;
+  text-align:center;
+  text-decoration:none;
+  color:white;
+  background:#0d6efd;
+  padding:10px;
+  border-radius:8px;
+}
+.back:hover{
+  background:#084298;
+}
+</style>
+</head>
+
+<body>
+
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+<div class="sidebar" id="sidebar">
+  <a href="/">🏠 Home</a>
+  <a href="/complaint">📝 Register Complaint</a>
+  <a href="/track">🔍 Track Complaint</a>
+  <a href="/admin">🛠 Admin Panel</a>
+</div>
+
+<div class="container">
+  <div class="card">
+    <h2>📄 Complaint Details</h2>
+
+    <div class="row"><span class="label">Complaint ID:</span> {{ cid }}</div>
+    <div class="row"><span class="label">Name:</span> {{ c.name }}</div>
+    <div class="row"><span class="label">Category:</span> {{ c.category }}</div>
+    <div class="row"><span class="label">Message:</span> {{ c.message }}</div>
+
+    <div class="row">
+      <span class="label">Status:</span>
+      <span class="badge {{ c.status|replace(' ','') }}">{{ c.status }}</span>
+    </div>
+
+    {% if c.status == 'Resolved' %}
+    <div class="row">
+      <span class="label">Work Done:</span>
+      <p>{{ c.work }}</p>
+    </div>
+    {% endif %}
+
+    <a class="back" href="/">⬅ Back to Home</a>
+  </div>
+</div>
+
+<script>
+function toggleMenu(){
+  let s=document.getElementById("sidebar");
+  s.style.left=(s.style.left==="0px")?"-260px":"0px";
+}
+</script>
+
+</body>
+</html>

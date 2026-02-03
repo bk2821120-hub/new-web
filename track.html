@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Track Complaint</title>
+
+<style>
+/* ===== Background ===== */
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  height:100vh;
+  background:linear-gradient(120deg,#2b2e83,#c03a6f);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+/* ===== Sidebar ===== */
+.sidebar{
+  position:fixed;
+  top:0;
+  left:-220px;
+  width:220px;
+  height:100%;
+  background:#111;
+  transition:0.4s ease;
+  z-index:1000;
+  padding-top:60px;
+}
+
+.sidebar a{
+  display:block;
+  padding:15px 20px;
+  color:white;
+  text-decoration:none;
+  border-bottom:1px solid #333;
+}
+
+.sidebar a:hover{
+  background:#0d6efd;
+}
+
+/* Active sidebar */
+.sidebar.active{
+  left:0;
+}
+
+/* ===== Menu Button ===== */
+.menu-btn{
+  position:fixed;
+  top:20px;
+  left:20px;
+  background:#0d6efd;
+  color:white;
+  border:none;
+  padding:10px 14px;
+  font-size:20px;
+  border-radius:6px;
+  cursor:pointer;
+  z-index:1100;
+}
+
+/* ===== Card ===== */
+.card{
+  background:white;
+  width:380px;
+  padding:30px;
+  border-radius:15px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.3);
+  text-align:center;
+}
+
+.card h2{
+  margin-bottom:10px;
+}
+
+.card p{
+  color:#555;
+}
+
+.card input{
+  width:100%;
+  padding:12px;
+  margin:15px 0;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+.card button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:8px;
+  background:#0d6efd;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.card button:hover{
+  background:#084298;
+}
+
+/* ===== Error Alert ===== */
+.alert{
+  background:#f8d7da;
+  color:#842029;
+  padding:10px;
+  border-radius:6px;
+  margin-bottom:15px;
+  position:relative;
+}
+
+.alert span{
+  position:absolute;
+  right:10px;
+  top:5px;
+  cursor:pointer;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Menu Button -->
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+  <a href="/">🏠 Home</a>
+  <a href="/complaint">📝 Register Complaint</a>
+  <a href="/track">🔍 Track Complaint</a>
+  <a href="/admin">🛠 Admin Panel</a>
+</div>
+
+<!-- Main Card -->
+<div class="card">
+
+  {% if error %}
+  <div class="alert" id="alertBox">
+    ❌ Invalid or Wrong Complaint ID
+    <span onclick="closeAlert()">×</span>
+  </div>
+  {% endif %}
+
+  <h2>🔍 Track Complaint</h2>
+  <p>Enter your Complaint ID to check status</p>
+
+  <form method="POST" action="/status">
+    <input type="text" name="cid" placeholder="Enter Complaint ID" required>
+    <button type="submit">Track Complaint</button>
+  </form>
+
+  <br>
+  <a href="/" style="text-decoration:none;color:#0d6efd;">← Back to Home</a>
+</div>
+
+<script>
+function toggleMenu(){
+  document.getElementById("sidebar").classList.toggle("active");
+}
+
+function closeAlert(){
+  document.getElementById("alertBox").style.display="none";
+}
+</script>
+
+</body>
+</html>

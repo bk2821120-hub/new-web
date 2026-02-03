@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register Complaint</title>
+<style>
+body{font-family:Arial;background:#f4f6f8}
+form{width:400px;margin:60px auto;background:white;padding:20px;border-radius:8px}
+input,textarea,button{width:100%;padding:10px;margin:8px 0}
+button{background:#1d2671;color:white;border:none}
+</style>
+</head>
+<body>
+
+<form method="POST" action="/complaint">
+<h2>Register Complaint</h2>
+
+<input name="name" placeholder="Your Name" required>
+<input name="category" placeholder="Category" required>
+<textarea name="message" placeholder="Complaint Details" required></textarea>
+
+<button type="submit">🚀 Submit Complaint</button>
+</form>
+
+</body>
+</html>
